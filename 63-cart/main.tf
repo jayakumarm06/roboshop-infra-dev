@@ -47,7 +47,7 @@ resource "aws_ec2_instance_state" "cart" {
 ## creating the AMI cart
 resource "aws_ami_from_instance" "cart" {
   name               = "${local.common_name}-cart-${var.app_version}-${aws_instance.cart.id}" #roboshop-dev-cart-v4-instance_id
-  source_instance_id = aws_ec2_instance_state.cart.id
+  source_instance_id = aws_instance.cart.id
 
   depends_on = [aws_ec2_instance_state.cart]
   tags = merge(

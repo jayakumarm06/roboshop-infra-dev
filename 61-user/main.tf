@@ -47,7 +47,7 @@ resource "aws_ec2_instance_state" "user" {
 ## creating the AMI user
 resource "aws_ami_from_instance" "user" {
   name               = "${local.common_name}-user-${var.app_version}-${aws_instance.user.id}" #roboshop-dev-user-v4-instance_id
-  source_instance_id = aws_ec2_instance_state.user.id
+  source_instance_id = aws_instance.user.id
 
   depends_on = [aws_ec2_instance_state.user]
   tags = merge(

@@ -47,7 +47,7 @@ resource "aws_ec2_instance_state" "payment" {
 ## creating the AMI payment
 resource "aws_ami_from_instance" "payment" {
   name               = "${local.common_name}-payment-${var.app_version}-${aws_instance.payment.id}" #roboshop-dev-payment-v4-instance_id
-  source_instance_id = aws_ec2_instance_state.payment.id
+  source_instance_id = aws_instance.payment.id
 
   depends_on = [aws_ec2_instance_state.payment]
   tags = merge(

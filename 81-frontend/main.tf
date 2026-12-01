@@ -49,7 +49,7 @@ resource "aws_ec2_instance_state" "frontend" {
 ## creating the AMI frontend
 resource "aws_ami_from_instance" "frontend" {
   name               = "${local.common_name}-frontend-${var.app_version}-${aws_instance.frontend.id}" #roboshop-dev-frontend-v4-instance_id
-  source_instance_id = aws_ec2_instance_state.frontend.id
+  source_instance_id = aws_instance.frontend.id
 
   depends_on = [aws_ec2_instance_state.frontend]
   tags = merge(

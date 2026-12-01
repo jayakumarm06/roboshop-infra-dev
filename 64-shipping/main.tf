@@ -48,7 +48,7 @@ resource "aws_ec2_instance_state" "shipping" {
 ## creating the AMI shipping
 resource "aws_ami_from_instance" "shipping" {
   name               = "${local.common_name}-shipping-${var.app_version}-${aws_instance.shipping.id}" #roboshop-dev-shipping-v4-instance_id
-  source_instance_id = aws_ec2_instance_state.shipping.id
+  source_instance_id = aws_instance.shipping.id
 
   depends_on = [aws_ec2_instance_state.shipping]
   tags = merge(
